@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Organizador de Estudos & Tarefas | Kim Borges</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="bg-grid" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a href="https://devkimfilipe.github.io/" class="back-link">← Voltar ao Portfólio</a>
+      <span class="mono-tag">PROJETO 01 // FRONT-END</span>
+    </div>
+  </header>
+
+  <main class="container main-content">
+    <section class="app-header">
+      <h1>Organizador de <span>Estudos & Tarefas</span></h1>
+      <p>Gerencie metas, aulas e entregas com salvamento automático no navegador.</p>
+    </section>
+
+    <section class="stats-bar">
+      <div class="stat-card">
+        <span class="stat-label">Total</span>
+        <strong id="statTotal">0</strong>
+      </div>
+      <div class="stat-card">
+        <span class="stat-label">Pendentes</span>
+        <strong id="statPending">0</strong>
+      </div>
+      <div class="stat-card">
+        <span class="stat-label">Concluídas</span>
+        <strong id="statDone">0</strong>
+      </div>
+    </section>
+
+    <form id="taskForm" class="task-form">
+      <div class="form-row">
+        <input
+          type="text"
+          id="taskInput"
+          placeholder="Ex.: Praticar loops em JavaScript ou revisar matriz..."
+          maxlength="120"
+          required
+        />
+        <select id="categorySelect" aria-label="Categoria">
+          <option value="Estudos">Estudos</option>
+          <option value="KV Agency">KV Agency</option>
+          <option value="Pessoal">Pessoal</option>
+        </select>
+        <select id="prioritySelect" aria-label="Prioridade">
+          <option value="Média">Prioridade: Média</option>
+          <option value="Alta">Prioridade: Alta</option>
+          <option value="Baixa">Prioridade: Baixa</option>
+        </select>
+        <button type="submit" class="btn-add">+ Adicionar</button>
+      </div>
+    </form>
+
+    <section class="controls-bar">
+      <div class="filter-group" id="statusFilters">
+        <button type="button" class="filter-btn active" data-filter="all">Todas</button>
+        <button type="button" class="filter-btn" data-filter="pending">Pendentes</button>
+        <button type="button" class="filter-btn" data-filter="completed">Concluídas</button>
+      </div>
+
+      <div class="right-controls">
+        <select id="categoryFilter" aria-label="Filtrar por categoria">
+          <option value="all">Todas categorias</option>
+          <option value="Estudos">Estudos</option>
+          <option value="KV Agency">KV Agency</option>
+          <option value="Pessoal">Pessoal</option>
+        </select>
+        <button type="button" id="clearCompletedBtn" class="btn-ghost">Limpar concluídas</button>
+      </div>
+    </section>
+
+    <ul id="taskList" class="task-list"></ul>
+
+    <div id="emptyState" class="empty-state">
+      <p>Nenhuma tarefa por aqui ainda.</p>
+      <span>Adicione uma tarefa acima para começar a organizar seu dia.</span>
+    </div>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
